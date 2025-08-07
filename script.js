@@ -17,16 +17,18 @@ function fetchER(currency) {
 } 
 
 function displayCurrency(data, currency) {
-    console.log(data)
     const rate = data.conversion_rates[currency]
+    displayCurrencyER.textContent = ""
+
     if (rate) {
-        displayCurrencyER.textContent = `1 GBP = ${rate} ${currency}`
+        const p = document.createElement("p")
+        p.textContent = `1 GBP = ${rate} ${currency}`
+        displayCurrencyER.appendChild(p)
     } else {
-        displayCurrencyER.textContent = `Currency: ${currency} not found.`
+        const p = document.createElement("p")
+        p.textContent = `Currency: ${currency} not found.`
+        displayCurrencyER.appendChild(p)
     }
-
 }
-
-
 
 
